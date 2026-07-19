@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notebookutils"
+version = "0.1.0"
+description = "Platform-agnostic notebookutils.fs: Fabric/Synapse-compatible file system utilities and POSIX cloud-storage mounting for any local, VM, or Spark/K8s environment."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Ligon Liu" },
+]
+keywords = [
+    "notebookutils",
+    "mssparkutils",
+    "dbutils",
+    "fsspec",
+    "spark",
+    "fabric",
+    "synapse",
+    "fuse",
+    "mount",
+    "s3",
+    "adls",
+    "gcs",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Filesystems",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "fsspec>=2023.1.0",
+]
+
+[project.optional-dependencies]
+s3 = ["s3fs>=2023.1.0"]
+azure = ["adlfs>=2023.1.0", "azure-identity>=1.12.0"]
+gcs = ["gcsfs>=2023.1.0"]
+all = [
+    "s3fs>=2023.1.0",
+    "adlfs>=2023.1.0",
+    "azure-identity>=1.12.0",
+    "gcsfs>=2023.1.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-timeout>=2.1",
+    "moto[server]>=5.0",
+    "s3fs>=2023.1.0",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ligonliu/notebookutils"
+Documentation = "https://github.com/ligonliu/notebookutils#readme"
+Source = "https://github.com/ligonliu/notebookutils"
+Issues = "https://github.com/ligonliu/notebookutils/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notebookutils"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/notebookutils",
+    "tests",
+    "README.md",
+    "DESIGN.md",
+    "MANUAL.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+markers = [
+    "integration: opt-in integration tests requiring real credentials",
+    "s3: integration tests against real S3 (needs NBU_TEST_S3_URL + AWS credential chain)",
+    "azure: integration tests against real ADLS/Blob (needs NBU_TEST_ABFS_URL + Azure credential chain)",
+    "gcs: integration tests against real GCS (needs NBU_TEST_GCS_URL + GCP ADC)",
+    "fuse: integration tests requiring FUSE binaries (mount-s3, blobfuse2, gcsfuse)",
+]
+timeout = 120
