@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "notebookutils"
+name = "notebookutils-py"
 version = "0.1.0"
 description = "Platform-agnostic notebookutils.fs: Fabric/Synapse-compatible file system utilities and POSIX cloud-storage mounting for any local, VM, or Spark/K8s environment."
 readme = "README.md"
